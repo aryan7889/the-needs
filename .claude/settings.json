@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run test)",
+      "Bash(npm run test:*)",
+      "Bash(npm run build)",
+      "Bash(npm run eval)",
+      "Bash(npm run eval:*)",
+      "Bash(npm run db:types)",
+      "Bash(npx supabase status)",
+      "Bash(npx supabase migration list)",
+      "Bash(npx supabase migration new:*)",
+      "Bash(npx supabase db diff:*)",
+      "Bash(npx supabase db lint:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "mcp__supabase__list_tables",
+      "mcp__supabase__list_extensions",
+      "mcp__supabase__list_migrations",
+      "mcp__supabase__get_advisors",
+      "mcp__supabase__search_docs"
+    ],
+    "ask": [
+      "Bash(npm install:*)",
+      "Bash(npx supabase db reset:*)",
+      "Bash(npx supabase db push:*)",
+      "Bash(git push:*)",
+      "mcp__supabase__execute_sql"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.production)",
+      "Bash(rm -rf:*)",
+      "Bash(npx supabase db push --linked:*)"
+    ]
+  },
+  "enabledMcpjsonServers": ["supabase"]
+}

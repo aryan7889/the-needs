@@ -1,0 +1,115 @@
+{
+  "$comment": "Retrieval evaluation set. See docs/SEARCH.md §9. These are TEMPLATE entries showing the format and the mix of query types: replace them with queries for resources you actually saved (target >= 50 queries over >= 100 items). Write queries from memory, without looking at the saved item.",
+  "version": 1,
+  "targets": {
+    "recall_at_10": 0.9,
+    "mrr": 0.7,
+    "p95_latency_ms": 800
+  },
+  "metrics": ["recall@5", "recall@10", "mrr", "ndcg@10"],
+  "modes": ["keyword", "semantic", "hybrid"],
+  "query_types": {
+    "exact": "uses words from the title or distinctive terms",
+    "paraphrase": "same meaning, different words",
+    "vague_memory": "how you would really remember it weeks later",
+    "concept": "asks about an idea that a passage explains",
+    "filtered": "query plus filters",
+    "negative": "topic never saved; expect no strong matches"
+  },
+  "relevance_scale": {
+    "2": "the target resource",
+    "1": "acceptable alternative"
+  },
+  "queries": [
+    {
+      "id": "q001",
+      "query": "pgvector",
+      "type": "exact",
+      "expected": [{ "match": { "canonical_url": "https://github.com/pgvector/pgvector" }, "relevance": 2 }]
+    },
+    {
+      "id": "q002",
+      "query": "postgres extension for storing and searching embeddings",
+      "type": "paraphrase",
+      "expected": [{ "match": { "canonical_url": "https://github.com/pgvector/pgvector" }, "relevance": 2 }]
+    },
+    {
+      "id": "q003",
+      "query": "that repo someone shared about doing vector stuff inside the normal database",
+      "type": "vague_memory",
+      "expected": [{ "match": { "canonical_url": "https://github.com/pgvector/pgvector" }, "relevance": 2 }]
+    },
+    {
+      "id": "q004",
+      "query": "how to merge results from keyword search and vector search",
+      "type": "concept",
+      "expected": [
+        { "match": { "canonical_url": "https://supabase.com/docs/guides/ai/hybrid-search" }, "relevance": 2 },
+        { "match": { "canonical_url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" }, "relevance": 1 }
+      ]
+    },
+    {
+      "id": "q005",
+      "query": "the paper that combines rankings using one over rank plus a constant",
+      "type": "vague_memory",
+      "expected": [{ "match": { "canonical_url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" }, "relevance": 2 }]
+    },
+    {
+      "id": "q006",
+      "query": "original transformer paper self-attention replaces recurrence",
+      "type": "paraphrase",
+      "expected": [{ "match": { "canonical_url": "https://arxiv.org/abs/1706.03762" }, "relevance": 2 }]
+    },
+    {
+      "id": "q007",
+      "query": "letting a language model look things up in documents before answering",
+      "type": "concept",
+      "expected": [{ "match": { "canonical_url": "https://arxiv.org/abs/2005.11401" }, "relevance": 2 }]
+    },
+    {
+      "id": "q008",
+      "query": "prompting models to think step by step improves reasoning",
+      "type": "concept",
+      "expected": [{ "match": { "canonical_url": "https://arxiv.org/abs/2201.11903" }, "relevance": 2 }]
+    },
+    {
+      "id": "q009",
+      "query": "essay saying early founders should do manual unscalable work to get users",
+      "type": "vague_memory",
+      "expected": [{ "match": { "canonical_url": "https://www.paulgraham.com/ds.html" }, "relevance": 2 }]
+    },
+    {
+      "id": "q010",
+      "query": "shortest path algorithm with a priority queue",
+      "type": "concept",
+      "expected": [{ "match": { "canonical_url": "https://cp-algorithms.com/graph/dijkstra.html" }, "relevance": 2 }]
+    },
+    {
+      "id": "q011",
+      "query": "durable background jobs and workflows for typescript serverless",
+      "type": "paraphrase",
+      "expected": [{ "match": { "canonical_url": "https://github.com/inngest/inngest" }, "relevance": 2 }]
+    },
+    {
+      "id": "q012",
+      "query": "react framework repo",
+      "type": "filtered",
+      "filters": { "sourceTypes": ["github_repo"] },
+      "expected": [{ "match": { "canonical_url": "https://github.com/vercel/next.js" }, "relevance": 2 }]
+    },
+    {
+      "id": "q013",
+      "query": "my idea about a weekly ritual for reviewing what I saved",
+      "type": "vague_memory",
+      "expected": [{ "match": { "title_contains": "weekly review" }, "relevance": 2 }],
+      "notes": "Personal note saved manually (source_type = note); matched by title because notes have no URL."
+    },
+    {
+      "id": "q014",
+      "query": "sourdough bread hydration ratios",
+      "type": "negative",
+      "expected": [],
+      "notes": "Never saved. Pass = response flagged weakResults or no result above the similarity threshold."
+    }
+  ]
+}

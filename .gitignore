@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# env (only .env.example is committed)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# supabase local
+supabase/.branches/
+supabase/.temp/
+
+# testing / eval output
+coverage/
+playwright-report/
+test-results/
+eval/results/
+
+# claude code local overrides
+.claude/settings.local.json
+
+# misc
+.DS_Store
+*.log
+.vercel
